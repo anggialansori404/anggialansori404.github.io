@@ -197,6 +197,15 @@ footer h4{font-family:"Arial Narrow",Impact,sans-serif;font-size:1.5rem;letter-s
 footer h4::before{content:attr(data-n);color:#ff6259;margin-right:10px;font-size:1.1rem;vertical-align:2px}
 .foot-grid a{white-space:nowrap}
 .foot-grid p,.foot-grid li{line-height:1.7}
+</style>
+<style>
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s;
+background:radial-gradient(2px 2px at 12% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 28% 12%,#fff,transparent),
+radial-gradient(2px 2px at 45% 30%,#ffe9c9,transparent),radial-gradient(1.5px 1.5px at 62% 16%,#fff,transparent),
+radial-gradient(2px 2px at 78% 26%,#fff,transparent),radial-gradient(1.5px 1.5px at 90% 14%,#ffe9c9,transparent),
+linear-gradient(180deg,rgba(10,10,46,.45),transparent 55%)}
+body[data-theme="malam"] .hero::after{opacity:1}
+.hero video{transition:filter 1.2s}
 </style></head><body>
 
 <section class="hero"><video autoplay muted loop playsinline src="assets/8570788a82.mp4" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%"></video>
@@ -371,7 +380,7 @@ const THEMES={
  dawn:{filter:'hue-rotate(-12deg) saturate(1.15) brightness(1.05)',accent:'#ff8a5c',label:'pagi'},
  day:{filter:'saturate(1.05) brightness(1.08)',accent:'#ff6259',label:'siang'},
  dusk:{filter:'none',accent:'#ff6259',label:'senja'},
- night:{filter:'brightness(.55) saturate(.85) hue-rotate(18deg)',accent:'#ffb25e',label:'malam'}
+ night:{filter:'brightness(.34) saturate(.7) hue-rotate(24deg)',accent:'#ffb25e',label:'malam'}
 };
 function applyTheme(){
   const h=new Date().getHours();
