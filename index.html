@@ -198,44 +198,9 @@ footer h4::before{content:attr(data-n);color:#ff6259;margin-right:10px;font-size
 .foot-grid a{white-space:nowrap}
 .foot-grid p,.foot-grid li{line-height:1.7}
 </style>
-<style>
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s;
-background:radial-gradient(2px 2px at 12% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 28% 12%,#fff,transparent),
-radial-gradient(2px 2px at 45% 30%,#ffe9c9,transparent),radial-gradient(1.5px 1.5px at 62% 16%,#fff,transparent),
-radial-gradient(2px 2px at 78% 26%,#fff,transparent),radial-gradient(1.5px 1.5px at 90% 14%,#ffe9c9,transparent),
-linear-gradient(180deg,rgba(10,10,46,.45),transparent 55%)}
-body[data-theme="malam"] .hero::after{opacity:1}
-.hero video{transition:filter 1.2s}
-</style>
-<style>
-body{transition:background 1.2s,color 1.2s}
-body[data-theme="malam"]{background:#14101f;color:#e6e2f2}
-body[data-theme="malam"] section,body[data-theme="malam"] main{background:transparent}
-body[data-theme="malam"] h1,body[data-theme="malam"] h2,body[data-theme="malam"] h3{color:#f4f1ff}
-body[data-theme="malam"] p,body[data-theme="malam"] li{color:#c9c3de}
-body[data-theme="malam"] .faq-item{background:#1e1930;border-color:#332a52}
-body[data-theme="malam"] .faq-q{color:#f4f1ff}
-body[data-theme="malam"] .faq-a p{color:#c9c3de}
-body[data-theme="malam"] .hero nav{background:rgba(20,16,31,.85);backdrop-filter:blur(10px)}
-body[data-theme="malam"] .hero nav a{color:#f4f1ff}
-body[data-theme="malam"] .rails::before,body[data-theme="malam"] .rails::after{opacity:.25}
-</style>
-<style>
-/* Per-theme page palettes */
-body[data-theme="pagi"]{background:#fff7ef;color:#2b2b3a}
-body[data-theme="pagi"] footer{background:#3a1530}
-body[data-theme="siang"]{background:#ffffff;color:#1c2e57}
-body[data-theme="siang"] footer{background:#2e021c}
-body[data-theme="senja"]{background:#fffaf5;color:#1c2e57}
-body[data-theme="senja"] footer{background:#2e021c}
-body[data-theme="malam"] footer{background:#0d0a18}
-body[data-theme="malam"] footer h4,body[data-theme="malam"] footer a{color:#e6e2f2}
-body[data-theme="malam"] footer p,body[data-theme="malam"] footer li,body[data-theme="malam"] footer span{color:#a79fc4}
-body[data-theme="malam"] .row img,body[data-theme="malam"] .projects img{box-shadow:0 24px 60px rgba(0,0,0,.55)}
-body[data-theme="malam"] .sec-tag span{color:#ffb25e}
-body[data-theme="pagi"] .sec-tag span{color:#ff8a5c}
-footer{transition:background 1.2s}
-</style></head><body>
+
+
+</head><body>
 
 <section class="hero"><video autoplay muted loop playsinline src="assets/8570788a82.mp4" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%"></video>
 <nav>
@@ -403,23 +368,7 @@ document.addEventListener('click',e=>{if(!menu.contains(e.target)){menu.classLis
   dots.setAttribute('aria-expanded','false')}});
 menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('show')));
 </script>
-<script>
-/* Theme by local hour: dawn 5-8, day 8-16, dusk 16-19, night 19-5 */
-const THEMES={
- dawn:{filter:'hue-rotate(-12deg) saturate(1.15) brightness(1.05)',accent:'#ff8a5c',label:'pagi'},
- day:{filter:'saturate(1.05) brightness(1.08)',accent:'#ff6259',label:'siang'},
- dusk:{filter:'none',accent:'#ff6259',label:'senja'},
- night:{filter:'brightness(.34) saturate(.7) hue-rotate(24deg)',accent:'#ffb25e',label:'malam'}
-};
-function applyTheme(){
-  const h=new Date().getHours();
-  const t=h>=5&&h<8?THEMES.dawn:h>=8&&h<16?THEMES.day:h>=16&&h<19?THEMES.dusk:THEMES.night;
-  const v=document.querySelector('.hero video'); if(v)v.style.filter=t.filter;
-  document.documentElement.style.setProperty('--accent',t.accent);
-  document.body.dataset.theme=t.label;
-}
-applyTheme(); setInterval(applyTheme,60000);
-</script>
+
 <script>
 (function(){const h=new Date().getHours();
 const g=h>=4&&h<11?'Selamat pagi':h>=11&&h<15?'Selamat siang':h>=15&&h<19?'Selamat sore':'Selamat malam';
